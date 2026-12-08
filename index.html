@@ -62,7 +62,7 @@ h2{font:700 clamp(2.2rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.02em;marg
 .work{list-style:none;border-top:2px solid var(--ink)}
 .work li{border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
 .work button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:64px 1fr auto;grid-template-rows:auto auto;column-gap:1.25rem;row-gap:.3rem;align-items:baseline;padding:1.5rem .25rem}
-.work .icon{grid-row:1/3;align-self:start;width:64px;height:64px;object-fit:contain;border-radius:12px;border:1px solid var(--film);background:#fff}
+.work .icon{grid-row:1/3;align-self:start;width:64px;height:64px;object-fit:contain;padding:4px;box-sizing:border-box;border-radius:12px;border:1px solid var(--film);background:#fff}
 .work button:focus-visible{outline:3px solid var(--amber)}
 .work h3{font:700 clamp(1.4rem,3vw,2.1rem)/1.1 var(--display);letter-spacing:-.01em;transition:color .2s}
 .work button:hover h3{color:var(--signal)}
@@ -89,7 +89,7 @@ h2{font:700 clamp(2.2rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.02em;marg
 .timeline > li:first-child::before{background:var(--signal);border-color:var(--signal)}
 .timeline time{font-size:.95rem;color:var(--ink-soft)}
 .timeline h3{font:700 1.6rem/1.15 var(--display);margin:.4rem 0 .3rem;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .75rem}
-.timeline .logo{height:52px;width:auto;max-width:200px;padding:8px 12px;box-sizing:border-box;border-radius:10px;border:1px solid var(--film);background:#fff;object-fit:contain;flex:none}
+.timeline .logo{width:64px;height:64px;padding:4px;box-sizing:border-box;border-radius:12px;border:1px solid var(--film);background:#fff;object-fit:contain;flex:none}
 .timeline .role{font-weight:600;margin-bottom:.7rem}
 .timeline ul{padding-left:1.1rem;max-width:66ch;color:var(--ink-soft)}
 .timeline ul li{margin-bottom:.35rem}
@@ -118,7 +118,7 @@ h2{font:700 clamp(2.2rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.02em;marg
   .work .meta{white-space:normal}
   .work button{grid-template-columns:52px 1fr;column-gap:.9rem}
   .work .icon{width:52px;height:52px;border-radius:10px;grid-row:1/4}
-  .timeline .logo{height:44px;max-width:170px;padding:6px 10px}
+  .timeline .logo{width:52px;height:52px}
   .timeline h3{flex-direction:column;align-items:flex-start}
   .work .meta{grid-column:2}
   section.block{padding:5rem 0 3rem}
