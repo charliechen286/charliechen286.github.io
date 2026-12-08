@@ -61,8 +61,8 @@ h2{font:700 clamp(2.2rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.02em;marg
 /* work: expandable rows */
 .work{list-style:none;border-top:2px solid var(--ink)}
 .work li{border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
-.work button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:56px 1fr auto;grid-template-rows:auto auto;column-gap:1.25rem;row-gap:.3rem;align-items:baseline;padding:1.5rem .25rem}
-.work .icon{grid-row:1/3;align-self:start;width:56px;height:56px;object-fit:cover;border-radius:12px;border:1px solid var(--film);background:#fff}
+.work button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:64px 1fr auto;grid-template-rows:auto auto;column-gap:1.25rem;row-gap:.3rem;align-items:baseline;padding:1.5rem .25rem}
+.work .icon{grid-row:1/3;align-self:start;width:64px;height:64px;object-fit:contain;border-radius:12px;border:1px solid var(--film);background:#fff}
 .work button:focus-visible{outline:3px solid var(--amber)}
 .work h3{font:700 clamp(1.4rem,3vw,2.1rem)/1.1 var(--display);letter-spacing:-.01em;transition:color .2s}
 .work button:hover h3{color:var(--signal)}
@@ -88,8 +88,8 @@ h2{font:700 clamp(2.2rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.02em;marg
 .timeline > li::before{content:"";position:absolute;left:-2rem;top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--lightbox);border:2px solid var(--ink)}
 .timeline > li:first-child::before{background:var(--signal);border-color:var(--signal)}
 .timeline time{font-size:.95rem;color:var(--ink-soft)}
-.timeline h3{font:700 1.6rem/1.15 var(--display);margin:.4rem 0 .3rem;display:flex;align-items:center;gap:.75rem}
-.timeline .logo{width:44px;height:44px;border-radius:10px;border:1px solid var(--film);background:#fff;object-fit:contain;flex:none}
+.timeline h3{font:700 1.6rem/1.15 var(--display);margin:.4rem 0 .3rem;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .75rem}
+.timeline .logo{height:52px;width:auto;max-width:200px;padding:8px 12px;box-sizing:border-box;border-radius:10px;border:1px solid var(--film);background:#fff;object-fit:contain;flex:none}
 .timeline .role{font-weight:600;margin-bottom:.7rem}
 .timeline ul{padding-left:1.1rem;max-width:66ch;color:var(--ink-soft)}
 .timeline ul li{margin-bottom:.35rem}
@@ -116,8 +116,10 @@ h2{font:700 clamp(2.2rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.02em;marg
   #gantry{right:-40vmin;opacity:.35}
   .detail .inner,.about{grid-template-columns:1fr;gap:1.5rem}
   .work .meta{white-space:normal}
-  .work button{grid-template-columns:44px 1fr;column-gap:.9rem}
-  .work .icon{width:44px;height:44px;border-radius:10px;grid-row:1/4}
+  .work button{grid-template-columns:52px 1fr;column-gap:.9rem}
+  .work .icon{width:52px;height:52px;border-radius:10px;grid-row:1/4}
+  .timeline .logo{height:44px;max-width:170px;padding:6px 10px}
+  .timeline h3{flex-direction:column;align-items:flex-start}
   .work .meta{grid-column:2}
   section.block{padding:5rem 0 3rem}
 }
@@ -166,7 +168,7 @@ h2{font:700 clamp(2.2rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.02em;marg
 
       <li>
         <button aria-expanded="false" aria-controls="p1">
-          <img class="icon" src="images/icons/skyease.png" alt="SkyEase VR logo" width="56" height="56">
+          <img class="icon" src="images/icons/skyease.png" alt="SkyEase VR logo" width="64" height="64">
           <h3><span class="plus" aria-hidden="true">+</span> SkyEase VR</h3>
           <span class="meta">Capstone, 2026</span>
           <span class="one">A virtual reality airplane cabin for fear-of-flying exposure therapy on Meta Quest.</span>
@@ -185,7 +187,7 @@ h2{font:700 clamp(2.2rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.02em;marg
 
       <li>
         <button aria-expanded="false" aria-controls="p2">
-          <img class="icon" src="images/icons/robotoff.png" alt="Open Food Facts logo" width="56" height="56">
+          <img class="icon" src="images/icons/robotoff.png" alt="Open Food Facts logo" width="64" height="64">
           <h3><span class="plus" aria-hidden="true">+</span> Open Food Facts: Robotoff</h3>
           <span class="meta">Open source, 2026</span>
           <span class="one">A fix for a machine learning service that reads nutrition facts from product photos.</span>
@@ -203,7 +205,7 @@ h2{font:700 clamp(2.2rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.02em;marg
 
       <li>
         <button aria-expanded="false" aria-controls="p3">
-          <img class="icon" src="images/icons/a2go.png" alt="A2-Go icon" width="56" height="56">
+          <img class="icon" src="images/icons/a2go.png" alt="A2-Go icon" width="64" height="64">
           <h3><span class="plus" aria-hidden="true">+</span> A2-Go</h3>
           <span class="meta">Augmented reality game</span>
           <span class="one">An AR exploration game where players plant trees and earn currency over time.</span>
@@ -220,7 +222,7 @@ h2{font:700 clamp(2.2rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.02em;marg
 
       <li>
         <button aria-expanded="false" aria-controls="p4">
-          <img class="icon" src="images/icons/cse.svg" alt="CSE Simulator icon" width="56" height="56">
+          <img class="icon" src="images/icons/cse.svg" alt="CSE Simulator icon" width="64" height="64">
           <h3><span class="plus" aria-hidden="true">+</span> CSE Simulator</h3>
           <span class="meta">Virtual reality</span>
           <span class="one">An interactive simulation built in Unreal Engine 5.</span>
@@ -236,7 +238,7 @@ h2{font:700 clamp(2.2rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.02em;marg
 
       <li>
         <button aria-expanded="false" aria-controls="p5">
-          <img class="icon" src="images/icons/ml.svg" alt="Machine learning icon" width="56" height="56">
+          <img class="icon" src="images/icons/ml.svg" alt="Machine learning icon" width="64" height="64">
           <h3><span class="plus" aria-hidden="true">+</span> Machine learning portfolio</h3>
           <span class="meta">EECS 445, 2025</span>
           <span class="one">Core algorithms written from scratch, plus deep networks for image classification.</span>
@@ -253,7 +255,7 @@ h2{font:700 clamp(2.2rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.02em;marg
 
       <li>
         <button aria-expanded="false" aria-controls="p6">
-          <img class="icon" src="images/icons/ask485.png" alt="ask485? logo" width="56" height="56">
+          <img class="icon" src="images/icons/ask485.png" alt="ask485? logo" width="64" height="64">
           <h3><span class="plus" aria-hidden="true">+</span> ask485?</h3>
           <span class="meta">EECS 485, 2024</span>
           <span class="one">A search engine with its own MapReduce framework, built from scratch.</span>
@@ -269,7 +271,7 @@ h2{font:700 clamp(2.2rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.02em;marg
 
       <li>
         <button aria-expanded="false" aria-controls="p7">
-          <img class="icon" src="images/icons/lc2k.png" alt="LC-2K pipeline diagram detail" width="56" height="56">
+          <img class="icon" src="images/icons/lc2k.png" alt="LC-2K pipeline diagram detail" width="64" height="64">
           <h3><span class="plus" aria-hidden="true">+</span> LC-2K processor toolchain</h3>
           <span class="meta">EECS 370, 2024</span>
           <span class="one">An assembler, linker, pipelined processor, and cache simulator for a small RISC instruction set.</span>
@@ -294,7 +296,7 @@ h2{font:700 clamp(2.2rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.02em;marg
     <ol class="timeline">
       <li>
         <time>May – Aug 2026</time>
-        <h3><img class="logo" src="images/icons/advancedimaging.png" alt="" width="44" height="44">Advanced Imaging Services</h3>
+        <h3><img class="logo" src="images/icons/advancedimaging.png" alt="">Advanced Imaging Services</h3>
         <p class="role">Field Engineer Intern, Stockton, CA</p>
         <ul>
           <li>Serviced GE, Siemens, and Toshiba MRI systems and GE and Toshiba CT systems at hospitals across Northern and Central California.</li>
@@ -304,7 +306,7 @@ h2{font:700 clamp(2.2rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.02em;marg
       </li>
       <li>
         <time>Sep 2023 – May 2024</time>
-        <h3><img class="logo" src="images/icons/drone.png" alt="" width="44" height="44">Michigan Drone Technology</h3>
+        <h3><img class="logo" src="images/icons/drone.png" alt="">Michigan Drone Technology</h3>
         <p class="role">Backend Developer</p>
         <ul>
           <li>Built the backend for a drone control app in Supabase, with real-time telemetry and role-based access control.</li>
@@ -312,7 +314,7 @@ h2{font:700 clamp(2.2rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.02em;marg
       </li>
       <li>
         <time>Jun – Aug 2023</time>
-        <h3><img class="logo" src="images/icons/altair.png" alt="" width="44" height="44">Altair Engineering</h3>
+        <h3><img class="logo" src="images/icons/altair.png" alt="">Altair Engineering</h3>
         <p class="role">Web Development Intern</p>
         <ul>
           <li>Built a map navigation web app in React with REST APIs to a Python backend, deployed on AWS EC2.</li>
