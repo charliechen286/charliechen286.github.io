@@ -1,105 +1,380 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Charlie Chen Portfolio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charlie Chen | Software Engineer</title>
+<meta name="description" content="Charlie Chen, University of Michigan computer science graduate. Software, VR, machine learning, and medical imaging.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/public-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/public-sans@5/600.css">
+<style>
+:root{
+  --lightbox:#E9EFF1;   /* film-viewer white */
+  --film:#D6E0E4;       /* slightly darker panel */
+  --ink:#14213D;        /* navy text */
+  --ink-soft:#4A5872;
+  --signal:#0F7C8A;     /* scan teal */
+  --amber:#E8A33D;      /* magnet-warning amber, used only for focus + live state */
+  --display:"Bricolage Grotesque Variable","Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,sans-serif;
+  --wrap:min(1120px,100% - 3rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--lightbox);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:2px}
+.wrap{width:var(--wrap);margin-inline:auto}
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #0d0d0d;
-            color: #ffffff;
-            margin: 0;
-            padding: 40px;
-        }
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--lightbox) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--film)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.nav .home{font:700 1.1rem var(--display);text-decoration:none}
+.nav ul{display:flex;gap:1.6rem;list-style:none}
+.nav ul a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink-soft)}
+.nav ul a:hover{color:var(--ink)}
 
-        h1 {
-            text-align: center;
-            font-size: 2.5em;
-            margin-bottom: 30px;
-        }
+/* hero */
+.hero{position:relative;min-height:calc(100vh - 64px);display:grid;align-items:center;overflow:hidden}
+#gantry{position:absolute;right:-18vmin;top:50%;translate:0 -50%;width:92vmin;height:92vmin;pointer-events:none}
+.hero .wrap{position:relative}
+.name{position:relative;font:800 clamp(4rem,13vw,10.5rem)/.88 var(--display);letter-spacing:-.035em;font-variation-settings:"wdth" 80}
+.name .ghost{color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 22%,transparent)}
+.name .solid{position:absolute;inset:0;clip-path:inset(0 0 100% 0);animation:reveal 2.2s cubic-bezier(.6,.05,.3,1) .3s forwards}
+.name .beam{position:absolute;left:-2%;right:-2%;height:3px;top:0;background:var(--signal);box-shadow:0 0 18px 4px color-mix(in srgb,var(--signal) 55%,transparent);opacity:0;animation:beam 2.2s cubic-bezier(.6,.05,.3,1) .3s forwards}
+@keyframes reveal{to{clip-path:inset(0 0 0 0)}}
+@keyframes beam{0%{top:0;opacity:1}92%{top:100%;opacity:1}100%{top:100%;opacity:0}}
+.lede{max-width:34ch;margin-top:2rem;font-size:clamp(1.15rem,1.8vw,1.4rem);line-height:1.5;color:var(--ink-soft);opacity:0;animation:fade .8s ease 2.4s forwards}
+.actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.2rem;opacity:0;animation:fade .8s ease 2.6s forwards}
+@keyframes fade{to{opacity:1}}
+.btn{display:inline-block;padding:.85rem 1.4rem;font:600 1rem var(--body);text-decoration:none;border:2px solid var(--ink);border-radius:999px}
+.btn.primary{background:var(--ink);color:var(--lightbox)}
+.btn.primary:hover{background:var(--signal);border-color:var(--signal)}
+.btn:not(.primary):hover{background:var(--film)}
 
-        h2 {
-            border-bottom: 2px solid #444;
-            padding-bottom: 10px;
-        }
+/* sections */
+section.block{padding:7rem 0 5rem}
+h2{font:700 clamp(2.2rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.02em;margin-bottom:2.5rem}
+.intro{max-width:60ch;color:var(--ink-soft);margin:-1.2rem 0 2.5rem}
 
-        ul {
-            list-style: none;
-            padding: 0;
-        }
+/* work: expandable rows */
+.work{list-style:none;border-top:2px solid var(--ink)}
+.work li{border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.work button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:baseline;padding:1.6rem .25rem}
+.work button:focus-visible{outline:3px solid var(--amber)}
+.work h3{font:700 clamp(1.4rem,3vw,2.1rem)/1.1 var(--display);letter-spacing:-.01em;transition:color .2s}
+.work button:hover h3{color:var(--signal)}
+.work .meta{font-size:.95rem;color:var(--ink-soft);white-space:nowrap}
+.work .one{grid-column:1/-1;color:var(--ink-soft);max-width:62ch}
+.work .plus{display:inline-block;width:1.1em;transition:rotate .3s;color:var(--signal);font-weight:700}
+.work li.open .plus{rotate:45deg}
+.detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.work li.open .detail{grid-template-rows:1fr}
+.detail > div{overflow:hidden}
+.detail .inner{padding:0 .25rem 2rem;display:grid;grid-template-columns:2fr 1fr;gap:2rem}
+.detail ul{padding-left:1.1rem;max-width:62ch}
+.detail ul li{border:0;margin-bottom:.5rem}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;align-content:start}
+.tags span{font-size:.85rem;padding:.25rem .7rem;background:var(--film);border-radius:4px}
+.links{grid-column:1/-1;display:flex;gap:1.2rem}
+.links a{font-weight:600;color:var(--signal);text-underline-offset:4px}
 
-        li {
-            background-color: #1a1a1a;
-            margin-bottom: 20px;
-            padding: 20px;
-            border-radius: 10px;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
+/* experience timeline */
+.timeline{list-style:none;position:relative;padding-left:2rem}
+.timeline::before{content:"";position:absolute;left:5px;top:.6rem;bottom:.6rem;width:2px;background:var(--ink)}
+.timeline > li{position:relative;padding-bottom:3rem}
+.timeline > li::before{content:"";position:absolute;left:-2rem;top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--lightbox);border:2px solid var(--ink)}
+.timeline > li:first-child::before{background:var(--signal);border-color:var(--signal)}
+.timeline time{font-size:.95rem;color:var(--ink-soft)}
+.timeline h3{font:700 1.6rem/1.15 var(--display);margin:.2rem 0 .1rem}
+.timeline .role{font-weight:600;margin-bottom:.7rem}
+.timeline ul{padding-left:1.1rem;max-width:66ch;color:var(--ink-soft)}
+.timeline ul li{margin-bottom:.35rem}
 
-        li:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-        }
+/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem}
+.about p{max-width:58ch;margin-bottom:1.1rem}
+.skills dt{font:700 1.05rem var(--display);margin-top:1.2rem}
+.skills dt:first-child{margin-top:0}
+.skills dd{color:var(--ink-soft)}
 
-        a {
-            color: #4da6ff;
-            text-decoration: none;
-            font-size: 1.2em;
-            font-weight: bold;
-        }
+/* contact */
+.contact{background:var(--ink);color:var(--lightbox);padding:6rem 0 3rem;margin-top:3rem}
+.contact h2{margin-bottom:1rem}
+.contact p{max-width:50ch;color:color-mix(in srgb,var(--lightbox) 78%,transparent)}
+.contact .mail{display:inline-block;margin:2rem 0 3rem;font:700 clamp(1.5rem,4.5vw,3rem)/1 var(--display);text-underline-offset:8px;text-decoration-thickness:2px;text-decoration-color:var(--signal)}
+.contact .mail:hover{color:var(--amber)}
+.contact ul{display:flex;flex-wrap:wrap;gap:2rem;list-style:none;font-weight:600}
+.contact footer{margin-top:4rem;font-size:.85rem;color:color-mix(in srgb,var(--lightbox) 55%,transparent)}
 
-        a:hover {
-            text-decoration: underline;
-        }
-
-        h4 {
-            margin-top: 10px;
-            font-weight: normal;
-            color: #cccccc;
-            line-height: 1.5;
-        }
-    </style>
+@media (max-width:760px){
+  .nav ul{gap:1rem}.nav ul li.hide-sm{display:none}
+  #gantry{right:-40vmin;opacity:.35}
+  .detail .inner,.about{grid-template-columns:1fr;gap:1.5rem}
+  .work .meta{white-space:normal}
+  section.block{padding:5rem 0 3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
-
 <body>
 
-    <h1>The Portfolio of Charlie Chen</h1>
-
-    <h2>Projects</h2>
-
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="#top">Charlie Chen</a>
     <ul>
-        <li>
-            <a href="https://youtu.be/icynFW32BBg" target="_blank">
-                Project 1 : CSE Simulator (Unreal Engine)
-            </a>
-            <h4>
-                This project used Unreal Engine 5, Blueprinting, Affordance, Mixamo, and Sketchfab.
-            </h4>
-        </li>
-
-        <li>
-            <a href="https://youtu.be/_AqxF-HLLYQ" target="_blank">
-                Project 2 : A2-Go AR Exploration Game
-            </a>
-            <h4>
-                An AR-based exploration game where players plant trees, earn currency over time, and interact with the environment. 
-                Includes a custom “Raining Acorn” powerup that spawns acorns from the sky, adding a dynamic and engaging gameplay element.
-            </h4>
-        </li>
-
-        <li>
-            <a href="https://flightexposure.weebly.com/" target="_blank">
-                Project 3 : SkyEase VR (Exposure Therapy)
-            </a>
-            <h4>
-                A VR exposure therapy application for treating aerophobia (fear of flying). Built in Unreal Engine 5, it features 
-                a realistic airplane cabin and progressive exposure levels that help users gradually build tolerance to flight-related 
-                anxiety in a safe, controlled environment.
-            </h4>
-        </li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li class="hide-sm"><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
+  </div>
+</nav>
 
+<header class="hero" id="top">
+  <canvas id="gantry" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1 class="name" aria-label="Charlie Chen">
+      <span class="ghost" aria-hidden="true">Charlie<br>Chen</span>
+      <span class="solid" aria-hidden="true">Charlie<br>Chen</span>
+      <span class="beam" aria-hidden="true"></span>
+    </h1>
+    <p class="lede">Software engineer working where code meets medical technology: virtual reality, machine learning, and the MRI and CT machines hospitals rely on.</p>
+    <div class="actions">
+      <a class="btn primary" href="#work">See my work</a>
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Download resume</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="block" id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <p class="intro">Select a project to see what I built and the tools I used.</p>
+    <ul class="work">
+
+      <li>
+        <button aria-expanded="false" aria-controls="p1">
+          <h3><span class="plus" aria-hidden="true">+</span> SkyEase VR</h3>
+          <span class="meta">Capstone, 2026</span>
+          <span class="one">A virtual reality airplane cabin for fear-of-flying exposure therapy on Meta Quest.</span>
+        </button>
+        <div class="detail" id="p1"><div><div class="inner">
+          <ul>
+            <li>Built a passenger simulation in Unreal Engine 5 with progressive takeoff, turbulence, and landing scenarios.</li>
+            <li>Developed cabin scenes and interactions with Blueprints, designing motion to limit motion sickness.</li>
+            <li>Managed large binary assets and merged feature branches on a three-person team.</li>
+            <li>Interviewed a VR industry professional for feedback. Demo users said the turbulence and cabin claustrophobia felt like a real flight.</li>
+          </ul>
+          <div class="tags"><span>Unreal Engine 5</span><span>Blueprints</span><span>Meta Quest</span><span>Git</span></div>
+          <div class="links"><a href="https://flightexposure.weebly.com/" target="_blank" rel="noopener">Project site</a></div>
+        </div></div></div>
+      </li>
+
+      <li>
+        <button aria-expanded="false" aria-controls="p2">
+          <h3><span class="plus" aria-hidden="true">+</span> Open Food Facts: Robotoff</h3>
+          <span class="meta">Open source, 2026</span>
+          <span class="one">A fix for a machine learning service that reads nutrition facts from product photos.</span>
+        </button>
+        <div class="detail" id="p2"><div><div class="inner">
+          <ul>
+            <li>Found that text past the LayoutLMv3 model's 512-token limit was silently dropped, so nutrition tables low on a photo were never read.</li>
+            <li>Replaced truncation with overlapping sliding windows and merged each word's prediction from its most central window.</li>
+            <li>Added 12 unit tests; the full suite of 629 unit and 124 integration tests passes, along with ruff and mypy checks.</li>
+          </ul>
+          <div class="tags"><span>Python</span><span>Transformers</span><span>Docker</span><span>pytest</span></div>
+          <div class="links"><a href="https://github.com/openfoodfacts/robotoff/pull/2010" target="_blank" rel="noopener">Pull request #2010</a></div>
+        </div></div></div>
+      </li>
+
+      <li>
+        <button aria-expanded="false" aria-controls="p3">
+          <h3><span class="plus" aria-hidden="true">+</span> A2-Go</h3>
+          <span class="meta">Augmented reality game</span>
+          <span class="one">An AR exploration game where players plant trees and earn currency over time.</span>
+        </button>
+        <div class="detail" id="p3"><div><div class="inner">
+          <ul>
+            <li>Players plant trees, earn currency over time, and interact with the world around them.</li>
+            <li>Designed a custom "Raining Acorn" power-up that drops acorns from the sky.</li>
+          </ul>
+          <div class="tags"><span>Augmented reality</span></div>
+          <div class="links"><a href="https://youtu.be/_AqxF-HLLYQ" target="_blank" rel="noopener">Watch the video</a></div>
+        </div></div></div>
+      </li>
+
+      <li>
+        <button aria-expanded="false" aria-controls="p4">
+          <h3><span class="plus" aria-hidden="true">+</span> CSE Simulator</h3>
+          <span class="meta">Virtual reality</span>
+          <span class="one">An interactive simulation built in Unreal Engine 5.</span>
+        </button>
+        <div class="detail" id="p4"><div><div class="inner">
+          <ul>
+            <li>Built with Unreal Engine 5 Blueprints, with characters animated through Mixamo and assets from Sketchfab.</li>
+          </ul>
+          <div class="tags"><span>Unreal Engine 5</span><span>Blueprints</span><span>Mixamo</span><span>Sketchfab</span></div>
+          <div class="links"><a href="https://youtu.be/icynFW32BBg" target="_blank" rel="noopener">Watch the video</a></div>
+        </div></div></div>
+      </li>
+
+      <li>
+        <button aria-expanded="false" aria-controls="p5">
+          <h3><span class="plus" aria-hidden="true">+</span> Machine learning portfolio</h3>
+          <span class="meta">EECS 445, 2025</span>
+          <span class="one">Core algorithms written from scratch, plus deep networks for image classification.</span>
+        </button>
+        <div class="detail" id="p5"><div><div class="inner">
+          <ul>
+            <li>Implemented an SVM with stochastic gradient descent and matrix factorization for recommendations.</li>
+            <li>Trained convolutional neural networks in PyTorch for CIFAR-100, with data augmentation and regularization.</li>
+            <li>Built a facial expression recognition pipeline from preprocessing to model training.</li>
+          </ul>
+          <div class="tags"><span>Python</span><span>PyTorch</span><span>NumPy</span><span>scikit-learn</span></div>
+        </div></div></div>
+      </li>
+
+      <li>
+        <button aria-expanded="false" aria-controls="p6">
+          <h3><span class="plus" aria-hidden="true">+</span> Distributed search engine</h3>
+          <span class="meta">EECS 485, 2024</span>
+          <span class="one">A search engine with a MapReduce framework written from scratch.</span>
+        </button>
+        <div class="detail" id="p6"><div><div class="inner">
+          <ul>
+            <li>Built a MapReduce framework in Python with threads and sockets, then used it to compute TF-IDF and PageRank.</li>
+            <li>Built a React frontend and a Flask backend for search, deployed on AWS EC2.</li>
+          </ul>
+          <div class="tags"><span>Python</span><span>MapReduce</span><span>React</span><span>Flask</span><span>AWS</span></div>
+        </div></div></div>
+      </li>
+
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="timeline">
+      <li>
+        <time>May – Aug 2026</time>
+        <h3>Advanced Imaging Services</h3>
+        <p class="role">Field Engineer Intern, Stockton, CA</p>
+        <ul>
+          <li>Serviced GE, Siemens, and Toshiba MRI systems and GE and Toshiba CT systems at hospitals across Northern and Central California.</li>
+          <li>Performed MRI cold head replacements, CT tube upgrades, and detector board and high-voltage tank replacements.</li>
+          <li>Purged and tested X-ray tubes and ran vendor service software for quality assurance.</li>
+        </ul>
+      </li>
+      <li>
+        <time>Sep 2023 – May 2024</time>
+        <h3>Michigan Drone Technology</h3>
+        <p class="role">Backend Developer</p>
+        <ul>
+          <li>Built the backend for a drone control app in Supabase, with real-time telemetry and role-based access control.</li>
+        </ul>
+      </li>
+      <li>
+        <time>Jun – Aug 2023</time>
+        <h3>Altair Engineering</h3>
+        <p class="role">Web Development Intern</p>
+        <ul>
+          <li>Built a map navigation web app in React with REST APIs to a Python backend, deployed on AWS EC2.</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About</h2>
+      <p>I'm graduating from the University of Michigan in December 2026 with a B.S.E. in Computer Science.</p>
+      <p>My work keeps landing in healthcare. I built a VR tool for fear-of-flying therapy, fixed a nutrition-reading ML service, and spent a summer repairing MRI and CT scanners in hospitals. Next, I want to build software for medical devices.</p>
+      <p>I'm looking for software engineering roles and applying to Master of Engineering programs in biomedical engineering.</p>
+    </div>
+    <dl class="skills">
+      <dt>Languages</dt><dd>Python, C++, C, Java, C#, SQL, JavaScript, MATLAB</dd>
+      <dt>Frameworks and tools</dt><dd>React, Flask, PyTorch, scikit-learn, Docker, Git, Linux, AWS</dd>
+      <dt>XR</dt><dd>Unreal Engine 5, Unity, Meta Quest</dd>
+      <dt>Medical imaging</dt><dd>MRI and CT field service, X-ray tube testing</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>I'm open to software engineering roles starting in 2027.</p>
+    <a class="mail" href="mailto:charliechen286@gmail.com">charliechen286@gmail.com</a>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/charliechen286/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/charliechen286" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+    </ul>
+    <footer>© 2026 Charlie Chen</footer>
+  </div>
+</section>
+
+<script>
+// Expandable project rows
+document.querySelectorAll('.work button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const li=btn.parentElement, open=!li.classList.contains('open');
+    li.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',open);
+  });
+});
+
+// Gantry: rotating scanner rings behind the hero. Leans toward the cursor.
+(function(){
+  const c=document.getElementById('gantry'); if(!c) return;
+  const ctx=c.getContext('2d');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w,h,dpr,tx=0,ty=0,mx=0,my=0;
+  function size(){dpr=devicePixelRatio||1;const r=c.getBoundingClientRect();w=r.width;h=r.height;c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  size(); addEventListener('resize',size);
+  addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)});
+  const ink='20,33,61', teal='15,124,138';
+  function frame(t){
+    t=t/1000; mx+=(tx-mx)*.05; my+=(ty-my)*.05;
+    ctx.clearRect(0,0,w,h);
+    const cx=w/2+mx*30, cy=h/2+my*30, R=Math.min(w,h)/2*.92;
+    // outer housing
+    ctx.lineWidth=2; ctx.strokeStyle=`rgba(${ink},.14)`;
+    ctx.beginPath(); ctx.arc(cx,cy,R,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx,cy,R*.62,0,Math.PI*2); ctx.stroke();
+    // detector arc + tube, rotating
+    const a=still?0.6:t*0.9;
+    ctx.lineWidth=10; ctx.strokeStyle=`rgba(${ink},.16)`;
+    ctx.beginPath(); ctx.arc(cx,cy,R*.81,a+Math.PI-0.7,a+Math.PI+0.7); ctx.stroke();
+    ctx.fillStyle=`rgba(${teal},.85)`;
+    const tx1=cx+Math.cos(a)*R*.81, ty1=cy+Math.sin(a)*R*.81;
+    ctx.beginPath(); ctx.arc(tx1,ty1,9,0,Math.PI*2); ctx.fill();
+    // fan beam from tube to detector
+    const g=ctx.createLinearGradient(tx1,ty1,cx-Math.cos(a)*R*.81,cy-Math.sin(a)*R*.81);
+    g.addColorStop(0,`rgba(${teal},.28)`); g.addColorStop(1,`rgba(${teal},0)`);
+    ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(tx1,ty1);
+    ctx.arc(cx,cy,R*.81,a+Math.PI-0.7,a+Math.PI+0.7); ctx.closePath(); ctx.fill();
+    // slice rings, pulsing outward
+    for(let i=0;i<5;i++){
+      const p=still?i/5:((t*.12+i/5)%1);
+      ctx.lineWidth=1; ctx.strokeStyle=`rgba(${ink},${.18*(1-p)})`;
+      ctx.beginPath(); ctx.arc(cx,cy,R*.1+p*R*.5,0,Math.PI*2); ctx.stroke();
+    }
+    if(!still) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
